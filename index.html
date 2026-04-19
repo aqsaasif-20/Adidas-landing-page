@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adidas - Get Ready For New Bands</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NOTIFICATION BAR -->
+  <div class="notification-bar" role="banner" aria-label="Notification">
+    <p class="notification-bar__text">
+      LIVE RACE STREAM FROM GATOR NATIONALS IN SARASOTA, FL /
+      <a href="#" class="notification-bar__link">WATCH NOW</a>
+    </p>
+    <button class="notification-bar__close" aria-label="Close notification">
+      <img src="assets/icons/x-mark.png" alt="" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- NAVBAR 1 — Adidas Logo + Membership/Account -->
+  <nav class="nav-top pattern-bg" aria-label="Top navigation">
+    <div class="nav-top__logo">
+      <img src="assets/images/adidas-logo.png" alt="Adidas" />
+    </div>
+    <div class="nav-top__actions">
+      <button class="btn btn--membership">MEMBERSHIP</button>
+      <button class="btn btn--account">ACCOUNT</button>
+    </div>
+    <button class="burger-btn" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MEMBERSHIP BAR -->
+  <div class="mobile-membership-bar" aria-hidden="true">
+    <button class="btn btn--membership">MEMBERSHIP</button>
+    <button class="btn btn--account">ACCOUNT</button>
+  </div>
+
+  <!-- NAVBAR 2 — Nav Links + Search -->
+  <nav class="nav-main" aria-label="Main navigation">
+    <ul class="nav-main__links" role="list">
+      <li class="active"><a href="#">OUR TRACKS</a></li>
+      <li><a href="#">FIND EVENTS</a></li>
+      <li><a href="#">TRACK MAP</a></li>
+      <li><a href="#">SHOP</a></li>
+      <li><a href="#">ABOUT US</a></li>
+    </ul>
+    <div class="nav-main__search" role="search">
+      <input type="search" placeholder="SEARCH" aria-label="Search" />
+      <img src="assets/icons/search-icon.png" alt="" aria-hidden="true" />
+    </div>
+  </nav>
+
+  <!-- NAVBAR 3 — Home Page + Partnership -->
+  <div class="nav-sub" aria-label="Page title and partnership">
+    <span class="nav-sub__home">HOME PAGE</span>
+    <div class="nav-sub__partner">
+      <span class="nav-sub__partner-label">PARTNERSHIP BY</span>
+      <img src="assets/images/reebok-logo.png" alt="Reebok" class="nav-sub__reebok-logo" />
+    </div>
+  </div>
+
+  <!-- MOBILE FULL-PAGE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+
+    <div class="notification-bar mobile-menu__notif">
+      <p class="notification-bar__text">
+        LIVE RACE STREAM FROM GATOR NATIONALS IN SARASOTA, FL /
+        <a href="#" class="notification-bar__link">WATCH NOW</a>
+      </p>
+      <button class="notification-bar__close" aria-label="Close notification">
+        <img src="assets/icons/x-mark.png" alt="" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="mobile-menu__topbar pattern-bg">
+      <img src="assets/images/adidas-logo.png" alt="Adidas" class="mobile-menu__logo" />
+      <button class="mobile-menu__close-btn" id="mobileCloseBtn" aria-label="Close menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu__actions pattern-bg">
+      <button class="btn btn--membership">MEMBERSHIP</button>
+      <button class="btn btn--account">ACCOUNT</button>
+    </div>
+
+    <div class="mobile-menu__search pattern-bg">
+      <div class="mobile-menu__search-wrapper">
+        <input type="search" placeholder="SEARCH" aria-label="Search" />
+        <img src="assets/icons/search-icon.png" alt="" aria-hidden="true" />
+      </div>
+    </div>
+
+    <div class="mobile-menu__links-wrapper">
+      <ul class="mobile-menu__links" role="list">
+        <li><a href="#">OUR TRACKS</a></li>
+        <li><a href="#">FIND EVENTS</a></li>
+        <li><a href="#">TRACK MAP</a></li>
+        <li><a href="#">SHOP</a></li>
+        <li><a href="#">ABOUT US</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" aria-label="Hero banner">
+
+    <button class="hero__arrow hero__arrow--left" id="heroPrev" aria-label="Previous slide">
+      <img src="assets/icons/hero-slider-leftt-arrow.png" alt="" aria-hidden="true" />
+    </button>
+
+    <div class="hero__inner">
+      <div class="hero__text">
+        <h1>GET READY FOR<br/>NEW ADIDAS BANDS</h1>
+        <p>
+          Adidas tracks all begin with a starting gate and end with<br/>
+          a finish line, but everything in between varies from track<br/>
+          to track. Because no two tracks are alike, this action<br/>
+          sports keeps you on your toes wherever you are racing.
+        </p>
+      </div>
+      <div class="hero__media">
+        <img src="assets/images/video-thumbnail-img.png" alt="Adidas video preview" class="hero__img" id="heroImg" />
+        <button class="hero__play-btn" id="playBtn" aria-label="Play video">
+          <img src="assets/icons/play-icon.png" alt="" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <button class="hero__arrow hero__arrow--right" id="heroNext" aria-label="Next slide">
+      <img src="assets/icons/hero-slider-right-arrow.png" alt="" aria-hidden="true" />
+    </button>
+
+    <div class="hero__dots" role="tablist" aria-label="Slide navigation">
+      <span class="dot active" role="tab" aria-selected="true"  aria-label="Slide 1"></span>
+      <span class="dot"        role="tab" aria-selected="false" aria-label="Slide 2"></span>
+      <span class="dot"        role="tab" aria-selected="false" aria-label="Slide 3"></span>
+      <span class="dot"        role="tab" aria-selected="false" aria-label="Slide 4"></span>
+    </div>
+
+  </section>
+
+  <!-- VIDEO POPUP MODAL -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <div class="video-modal__overlay" id="modalOverlay"></div>
+    <div class="video-modal__content">
+      <button class="video-modal__close" id="modalClose" aria-label="Close video">
+        <img src="assets/icons/x-mark.png" alt="" aria-hidden="true" />
+      </button>
+      <video controls>
+        <source src="assets/videos/dummy-video.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT WRAPPER ===== -->
+  <div class="main-wrapper">
+
+    <!-- LEFT: Gallery + Cards + Content Box -->
+    <div class="main-wrapper__left">
+
+      <!-- Gallery Slider -->
+      <section class="gallery-slider" aria-label="Photo gallery">
+        <button class="gallery__arrow gallery__arrow--left" id="galleryPrev" aria-label="Previous gallery slide">
+          <img src="assets/icons/hero-slider-leftt-arrow.png" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="gallery__track-wrapper">
+          <div class="gallery__track" id="galleryTrack" role="list">
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 1" /></div>
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 2" /></div>
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 3" /></div>
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 4" /></div>
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 5" /></div>
+            <div class="gallery__item" role="listitem"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 6" /></div>
+          </div>
+        </div>
+
+        <button class="gallery__arrow gallery__arrow--right" id="galleryNext" aria-label="Next gallery slide">
+          <img src="assets/icons/hero-slider-right-arrow.png" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="gallery__dots" role="tablist" aria-label="Gallery navigation">
+          <span class="dot active" role="tab" aria-selected="true"></span>
+          <span class="dot"        role="tab" aria-selected="false"></span>
+          <span class="dot"        role="tab" aria-selected="false"></span>
+          <span class="dot"        role="tab" aria-selected="false"></span>
+        </div>
+
+        <div class="gallery__divider"></div>
+      </section>
+
+      <!-- News Cards -->
+      <section class="cards-row" aria-label="Latest news">
+        <article class="card">
+          <img src="assets/images/post-img.png" alt="2019 National Champions event" class="card__img" />
+          <div class="card__content">
+            <h3 class="card__heading">2019 NATIONAL CROWNED AT REEBOK</h3>
+            <p class="card__body">Membership has its perks. Joining ADIDAS means you can race at your local tracks</p>
+            <button class="card__btn">READ MORE</button>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/images/post-img.png" alt="2019 National Champions" class="card__img" />
+          <div class="card__content">
+            <h3 class="card__heading">2019 NATIONAL CHAMPIONS</h3>
+            <p class="card__body">Membership has its perks.</p>
+            <button class="card__btn">READ MORE</button>
+          </div>
+        </article>
+        <article class="card">
+          <img src="assets/images/post-img.png" alt="2019 National Champions at Reebok" class="card__img" />
+          <div class="card__content">
+            <h3 class="card__heading">2019 NATIONAL CHAMPIONS CROWNED AT REEBOK</h3>
+            <p class="card__body">Membership has its perks. Joining ADIDAS means you can race at your local tracks</p>
+            <button class="card__btn">READ MORE</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Content Zigzag Box -->
+      <div class="content-box">
+        <div class="content-box__row content-box__row--top">
+          <div class="content-box__image">
+            <img src="assets/images/zig-zag-img-1.png" alt="Adidas track event" />
+          </div>
+          <div class="content-box__text">
+            <h3>2019 NATIONAL CHAMPIONS CROWNED AT REEBOK</h3>
+            <p>Membership has its perk. Joining ADIDAS means you can race at your local tracks.</p>
+          </div>
+        </div>
+        <div class="content-box__row content-box__row--bottom">
+          <div class="content-box__text">
+            <h3>2019 NATIONAL CHAMPIONS CROWNED AT REEBOK</h3>
+            <p>Membership has its perk. Joining ADIDAS means you can race at your local tracks.</p>
+          </div>
+          <div class="content-box__image">
+            <img src="assets/images/zig-zag-img-2.png" alt="Adidas athletes" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- END LEFT -->
+
+    <!-- RIGHT: Events -->
+    <aside class="main-wrapper__right" aria-label="Upcoming events">
+      <div class="events-card">
+        <h2 class="events-card__heading">EVENTS</h2>
+        <ul class="events-list" role="list">
+          <li class="events-list__item">
+            <span class="events-list__num" aria-hidden="true">1</span>
+            <div class="events-list__info">
+              <span class="events-list__name">SHOW IN USA</span>
+              <span class="events-list__loc">USA</span>
+            </div>
+          </li>
+          <li class="events-list__item">
+            <span class="events-list__num" aria-hidden="true">2</span>
+            <div class="events-list__info">
+              <span class="events-list__name">ADIDAS SHOW IN USA</span>
+              <span class="events-list__loc">USA</span>
+            </div>
+          </li>
+          <li class="events-list__item">
+            <span class="events-list__num" aria-hidden="true">3</span>
+            <div class="events-list__info">
+              <span class="events-list__name">ADIDAS SHOW</span>
+              <span class="events-list__loc">USA</span>
+            </div>
+          </li>
+          <li class="events-list__item">
+            <span class="events-list__num" aria-hidden="true">4</span>
+            <div class="events-list__info">
+              <span class="events-list__name">ADIDAS IN USA</span>
+              <span class="events-list__loc">USA</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+    <!-- END RIGHT -->
+
+  </div>
+  <!-- END MAIN WRAPPER -->
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section" aria-label="Contact form">
+    <h2 class="contact-section__heading">GET IN TOUCH WITH US</h2>
+
+    <form class="contact-form" novalidate aria-label="Contact us form">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="contact-name">NAME</label>
+          <input type="text" id="contact-name" placeholder="Enter name" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">EMAIL</label>
+          <input type="email" id="contact-email" placeholder="Enter email" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="contact-country">COUNTRY</label>
+          <div class="select-wrapper">
+            <select id="contact-country" autocomplete="country">
+              <option value="">Select country</option>
+              <option value="us">United States</option>
+              <option value="pk">Pakistan</option>
+              <option value="uk">United Kingdom</option>
+              <option value="ca">Canada</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="contact-state">STATE</label>
+          <div class="select-wrapper">
+            <select id="contact-state" autocomplete="address-level1">
+              <option value="">Select state</option>
+              <option value="ny">New York</option>
+              <option value="ca">California</option>
+              <option value="tx">Texas</option>
+              <option value="fl">Florida</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <fieldset class="form-group form-group--full form-group--fieldset">
+          <legend>GENDER</legend>
+          <div class="gender-options">
+            <label class="gender-option">
+              <input type="radio" name="gender" value="male" />
+              <span class="gender-dot" aria-hidden="true"></span>
+              MALE
+            </label>
+            <label class="gender-option">
+              <input type="radio" name="gender" value="female" />
+              <span class="gender-dot" aria-hidden="true"></span>
+              FEMALE
+            </label>
+            <label class="gender-option">
+              <input type="radio" name="gender" value="other" />
+              <span class="gender-dot" aria-hidden="true"></span>
+              OTHER
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group form-group--full">
+          <label for="contact-message">MESSAGE</label>
+          <textarea id="contact-message" placeholder="Message"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group form-group--full">
+          <button type="submit" class="submit-btn">SUBMIT</button>
+        </div>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <a href="#">OUR TRACKS /</a>
+      <a href="#">FIND EVENTS /</a>
+      <a href="#">TRACK MAP /</a>
+      <a href="#">SHOP /</a>
+      <a href="#">ABOUT US</a>
+    </nav>
+
+    <div class="footer__social" aria-label="Social media links">
+      <a href="#" aria-label="Facebook"><img src="assets/icons/facebook-icon.png" alt="Facebook" /></a>
+      <a href="#" aria-label="Twitter"><img src="assets/icons/twitter-icon.png" alt="Twitter" /></a>
+      <a href="#" aria-label="Instagram"><img src="assets/icons/instagram-icon.png" alt="Instagram" /></a>
+      <a href="#" aria-label="LinkedIn"><img src="assets/icons/linkedin-icon.png" alt="LinkedIn" /></a>
+    </div>
+
+    <p class="footer__copy">&copy; Copyright 2020 Adidas</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
