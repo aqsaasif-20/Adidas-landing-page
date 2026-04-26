@@ -1,0 +1,134 @@
+/* ── HERO SECTION ── */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+
+.hero__bg-blur {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/images/zig-zag-img-1.png');
+  background-size: cover;
+  background-position: center;
+  /* opacity: 0.5; */
+  z-index: 0;
+}
+
+.hero__pattern-overlay {
+  max-height: 549px;
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;        
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--gap-xl) 150px;
+  gap: 40px;
+}
+
+/* ── HERO TEXT ── */
+.hero__text {
+  flex: 1;
+  color: var(--white);
+}
+
+.hero__text h1 {
+  max-width: 475px;
+  max-height: 94px;
+  font-size: 50px;
+  font-family: "Oswald";
+  font-weight: 400;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  line-height: 50px;
+}
+
+.hero__text p {
+  max-width: 473px;
+  max-height: 122px;
+  font-size: 18px;
+  line-height: 26px;
+  font-family: "Roboto";
+  font-weight: 400;
+}
+
+/* ── HERO MEDIA ── */
+.hero__media {
+  flex: 1;
+  position: relative;
+  max-width: 480px;
+}
+
+.hero__img {
+  width: 80%;
+  border-radius: 4px;
+  display: block;
+}
+
+
+/* ── HERO ARROWS ── */
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__arrow:hover  { background-color: rgba(255, 255, 255, 0.6); }
+.hero__arrow--left  { left: 25px; }
+.hero__arrow--right { right: 25px; }
+.hero__arrow img    { width: 20px; height: 30px; filter: brightness(0) invert(1); }
+
+/* ── HERO DOTS ── */
+.hero__dots {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--gap-sm);
+  z-index: 3;
+}
+
+/* ── HERO PLAY BUTTON ── */
+.hero__play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 87px;
+  height: 87px;
+  background-color: var(--green-dark);
+  opacity: 0.8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__play-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.hero__play-btn img {
+  width: 32px;
+  height: 39px;
+}

@@ -1,0 +1,167 @@
+/* CONTACT SECTION */
+.contact-section {
+  padding: var(--gap-xl) 40px;
+  text-align: center;
+}
+
+.contact-section__heading {
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 36px;
+}
+
+.contact-form {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.form-group--full     { flex: 1 0 100%; }
+.form-group--fieldset { border: none; padding: 0; }
+
+.form-group label,
+.form-group legend {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 1px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--white);
+  outline: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  width: 100%;
+  font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(0, 0, 0, 0.6); }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--white);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+  background-color: var(--white);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.select-wrapper select option {
+  background-color: var(--white);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background-image: url('../assets/icons/dropdown-arrow.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  filter: brightness(0) invert(1);
+}
+
+.gender-options {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.gender-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gender-option input[type="radio"] { display: none; }
+
+.gender-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gender-dot::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--green-mid);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.gender-option input[type="radio"]:checked + .gender-dot::after { opacity: 1; }
+
+.submit-btn {
+  width: fit-content;
+  display: block;
+  margin: 0 auto;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 40px;
+  transition: background-color var(--transition-fast);
+}
+
+.submit-btn:hover { background-color: rgba(17, 54, 32, 0.9); }

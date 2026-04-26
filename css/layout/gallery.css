@@ -1,0 +1,137 @@
+/* MAIN WRAPPER */
+.main-wrapper {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 var(--page-padding);
+}
+
+.main-wrapper__left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.main-wrapper__right {
+  width: 260px;
+  flex-shrink: 0;
+  padding: var(--gap-xl) 40px 30px 0;
+}
+
+/* GALLERY SLIDER */
+.gallery-slider {
+  position: relative;
+  padding: var(--gap-xl) 40px 30px var(--page-padding);
+  overflow: hidden;
+}
+
+.gallery__track-wrapper {
+  overflow: hidden;
+  border-radius: 2px;
+
+}
+
+.gallery__track {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.gallery__item {
+  min-width: 25%;
+  padding: var(--gap-sm);
+}
+
+.gallery__item img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  border: 8px;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-60%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.gallery__arrow:hover  { background-color: rgba(255, 255, 255, 0.3); }
+.gallery__arrow--left  { left: 90px; }
+.gallery__arrow--right { right: 12px; }
+.gallery__arrow img    { width: 18px; filter: brightness(0) invert(1); }
+
+.gallery__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap-sm);
+  margin-top: 20px;
+}
+
+.gallery__divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin-top: 28px;
+}
+
+/* NEWS CARDS ROW */
+.cards-row {
+  display: flex;
+  gap: 20px;
+  padding: var(--gap-lg) 40px var(--gap-lg) var(--page-padding);
+}
+
+/* CONTENT BOX */
+.content-box {
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 40px var(--gap-xl) var(--page-padding);
+}
+
+.content-box__row {
+  display: flex;
+  min-height: 140px;
+}
+
+.content-box__image {
+  flex: 2;
+  overflow: hidden;
+}
+
+.content-box__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-box__image-top { clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
+.content-box__image-bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 60px 100%); }
+
+.content-box__text {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-sm);
+}
+
+.content-box__text h3 {
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.content-box__text p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}

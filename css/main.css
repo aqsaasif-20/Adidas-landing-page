@@ -1,0 +1,10 @@
+@import './base.css';
+@import './components/ui.css';
+@import './layout/nav.css';
+@import './layout/hero.css';
+@import './layout/gallery.css';
+@import './layout/contact.css';
+@import './layout/footer.css';
+@import './components/cards.css';
+@import './animations.css';
+@import './responsive.css';

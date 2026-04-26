@@ -1,0 +1,12 @@
+.hero__text {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero__text.changing {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero__img {
+  transition: opacity 0.35s ease;
+}

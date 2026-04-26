@@ -1,0 +1,221 @@
+/* ── NOTIFICATION BAR ── */
+.notification-bar {
+  width: 100%;
+  max-width: 1440px;
+  height: 50px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.notification-bar__text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-dark);
+  font-family: "Roboto";
+  font-weight: 400;
+  text-align: center;
+}
+
+.notification-bar__link {
+  color: #217f40;
+  text-decoration: underline;
+}
+
+.notification-bar__close {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: #217f40;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.notification-bar__close img {
+  width: 12px;
+  height: 12px;
+  filter: brightness(0) invert(1);
+}
+
+/* ── STICKY HEADER ── */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  width: 100%;
+}
+
+/* ── NAVBAR 1 — Logo + Actions ── */
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px var(--page-padding);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-top__logo img {
+  height: 32px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.nav-top__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.burger-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--white);
+  border-radius: 2px;
+}
+
+.mobile-membership-bar { display: none; }
+
+/* ── NAVBAR 2 — Links + Search ── */
+.nav-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-padding);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-main__links {
+  display: flex;
+}
+
+.nav-main__links li {
+  position: relative;
+}
+
+.nav-main__links li a {
+  display: block;
+  color: var(--white);
+  font-size: 18px;
+  line-height: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: "Oswald";
+  padding: 21px 20px;
+  transition: background-color var(--transition-fast);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-main__links li a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-main__links li.active {
+  transform: skewX(var(--btn-skew));
+}
+
+.nav-main__links li.active a {
+  transform: skewX(calc(var(--btn-skew) * -1));
+}
+
+.nav-main__search {
+  display: flex;
+  align-items: center;
+  padding: 11px 16px;
+  gap: var(--gap-sm);
+  margin: 6px 0;
+  position: relative;
+}
+
+.nav-main__search input {
+  font-size: 16px;
+  line-height: 18px;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-family: "Oswald";
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--white);
+  opacity: 0.502;
+  width: 255px;
+} 
+
+.nav-main__search img {
+  opacity: 0.502;
+  color: var(--white);
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+
+/* ── NAVBAR 3 — Home + partnership ── */
+.nav-sub {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  background-color: white;
+  min-height: 100px;
+}
+
+.nav-sub__home {
+  max-width: 982px;
+  flex: 2;
+  display: flex;
+  align-items: center;
+  padding: 15px var(--page-padding);
+  color: var(--white);
+  font-size: 50px;
+  line-height: 54px;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-family: "Oswald";
+  position: relative;
+  z-index: 2;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 30px) 100%, 0 100%);
+}
+
+.nav-sub__partner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 2px 8px 50px;
+  background-color: var(--white);
+  gap: 2px;
+}
+
+.nav-sub__partner-label {
+  font-size: 14px;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: #217f40;
+  font-weight: 600;
+  font-family: "Oswald";
+  padding-left: 30px;
+}
+
+.nav-sub__reebok-logo {
+  height: 25px;
+  width: auto;
+}
