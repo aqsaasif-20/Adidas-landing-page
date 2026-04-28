@@ -1,19 +1,20 @@
-/* CONTACT SECTION */
 .contact-section {
   padding: var(--gap-xl) 40px;
   text-align: center;
 }
 
 .contact-section__heading {
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 30px;
+  line-height: 24px;
+  font-family: "Oswald";
+  font-weight: 400;
   text-transform: uppercase;
   color: var(--white);
   margin-bottom: 36px;
 }
 
 .contact-form {
-  max-width: 620px;
+  max-width: 540px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -22,7 +23,7 @@
 
 .form-row {
   display: flex;
-  gap: 20px;
+  gap: 22px;
 }
 
 .form-group {
@@ -38,9 +39,11 @@
 
 .form-group label,
 .form-group legend {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  font-family: "Oswald";
+  font-weight: 400;
   color: var(--white);
 }
 
@@ -51,27 +54,28 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 1px;
   padding: 10px 14px;
-  font-size: 13px;
-  color: var(--white);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  font-family: "Roboto";
+  color: rgb(34, 34, 34, 0.702);
   outline: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
   width: 100%;
-  font-family: inherit;
 }
 
 .form-group input::placeholder,
-.form-group textarea::placeholder { color: rgba(0, 0, 0, 0.6); }
+.form-group textarea::placeholder { color: rgb(34, 34, 34, 0.702); }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   border-color: var(--white);
   background-color: rgba(255, 255, 255, 0.9);
-  color: rgba(0, 0, 0, 0.6);
+  color: rgb(34, 34, 34, 0.702);
 }
 
 .form-group textarea {
-  min-height: 100px;
+  min-height: 86px;
   resize: vertical;
 }
 
@@ -87,7 +91,7 @@
   padding-right: 36px;
   cursor: pointer;
   background-color: var(--white);
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(0, 0, 0, 0.6); 
 }
 
 .select-wrapper select option {
@@ -103,12 +107,12 @@
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  background-image: url('../assets/icons/dropdown-arrow.png');
+  background-image: url('../../assets/icons/dropdown-arrow.png');
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   pointer-events: none;
-  filter: brightness(0) invert(1);
+  filter: invert(11%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%);
 }
 
 .gender-options {
@@ -122,17 +126,19 @@
   align-items: center;
   gap: var(--gap-sm);
   cursor: pointer;
-  font-size: 13px;
+  text-transform: none !important;
+  font-size: 14px;
+  line-height: 24px;
   color: var(--white);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: "Roboto";
+  font-weight: 400;
 }
 
 .gender-option input[type="radio"] { display: none; }
 
 .gender-dot {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--white);
   display: flex;
@@ -143,10 +149,10 @@
 
 .gender-dot::after {
   content: '';
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--green-mid);
+  background: var(--green-light);
   opacity: 0;
   transition: opacity var(--transition-fast);
 }
@@ -159,9 +165,11 @@
   margin: 0 auto;
   color: var(--white);
   font-size: 14px;
-  font-weight: 700;
-  padding: 10px 40px;
-  transition: background-color var(--transition-fast);
+  line-height: 24px;
+  text-transform: uppercase;
+  font-family: "Oswald";
+  font-weight: 400;
+  padding: 6px 55px;
 }
 
-.submit-btn:hover { background-color: rgba(17, 54, 32, 0.9); }
+.submit-btn:hover { background-color: rgb(1, 44, 31, 0.9) }

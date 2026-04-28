@@ -1,0 +1,269 @@
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  :root {
+    --page-padding: 24px;
+  }
+
+  .btn {
+    width: 130px;
+    height: 36px;
+    font-size: 14px;
+    line-height: 16px;
+  }
+
+  /* NOTIFICATION BAR */
+  .notification-bar {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 48px 10px 24px;
+  }
+
+  .notification-bar__text {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  /* NAV TOP — Logo + Actions */
+  .nav-top {
+    padding: 8px 24px;
+  }
+
+  .nav-top__logo img {
+    height: 28px;
+  }
+
+  .nav-top__actions {
+    gap: 8px;
+  }
+
+  /* NAV MAIN — Links + Search */
+  .nav-main {
+    padding: 0 24px;
+    gap: 8px;
+  }
+
+  .nav-main__links li a {
+    font-size: 14px;
+    padding: 16px 10px;
+    line-height: 16px;
+  }
+
+  .nav-main__search {
+    padding: 10px 12px;
+  }
+
+  .nav-main__search input {
+    width: 160px;
+    font-size: 14px;
+  }
+
+  /* NAV SUB — Home + Partnership */
+  .nav-sub {
+    min-height: 80px;
+  }
+
+  .nav-sub__home {
+    font-size: 36px;
+    line-height: 40px;
+    padding: 14px 24px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  }
+
+  .nav-sub__partner {
+    padding: 8px 16px 8px 36px;
+  }
+
+  .nav-sub__partner-label {
+    font-size: 12px;
+    padding-left: 22px;
+  }
+
+  .nav-sub__reebok-logo {
+    height: 20px;
+  }
+
+    .hero {
+    min-height: 380px;
+  }
+
+  .hero__inner {
+    padding: 40px 30px;
+    gap: 24px;
+  }
+
+  .hero__text h1 {
+    font-size: 36px;
+    line-height: 38px;
+    margin-bottom: 20px;
+  }
+
+  .hero__text p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .hero__media {
+    max-width: 360px;
+  }
+
+  .hero__play-btn {
+    width: 66px;
+    height: 66px;
+  }
+
+  .hero__play-btn img {
+    width: 24px;
+    height: 30px;
+  }
+  .hero__arrow { visibility: hidden; }
+
+  /* MAIN WRAPPER */
+  .main-wrapper {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .main-wrapper__right {
+    flex: 0 0 210px;
+    width: 210px;
+  }
+
+  /* GALLERY */
+  .gallery-slider {
+    padding: 30px 0 20px;
+  }
+
+  .gallery__arrow img {
+    width: 14px;
+  }
+
+  .gallery__arrow { display: none; }
+
+  /* CARDS ROW */
+  .cards-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .card {
+    flex: 0 0 calc(50% - 6px);
+  }
+
+  /* CONTENT BOX */
+  .content-box {
+    margin-bottom: 30px;
+  }
+
+  .content-box__row {
+    min-height: 120px;
+  }
+
+  .content-box__text {
+    padding: 16px 18px;
+  }
+
+  .content-box__text h3 {
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .content-box__text p {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  .content-box__image-top {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%);
+  }
+
+  .content-box__image-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%);
+  }
+
+  /* NEWS CARD */
+  .card__img {
+    height: 140px;
+  }
+
+  .card__heading {
+    font-size: 17px;
+    line-height: 21px;
+    padding: 10px 12px 5px;
+  }
+
+  .card__body {
+    font-size: 13px;
+    line-height: 17px;
+    padding: 0 12px 10px;
+  }
+
+  .card__btn {
+    font-size: 17px;
+    line-height: 21px;
+    padding: 9px;
+  }
+
+  /* EVENTS CARD */
+  .events-card__heading {
+    font-size: 17px;
+    line-height: 21px;
+    padding: 13px 16px;
+  }
+
+  .events-list__item {
+    gap: 10px;
+    padding: 5px 12px;
+  }
+
+  .events-list__num {
+    font-size: 18px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  .events-list__name {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .events-list__loc {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .contact-section {
+    padding: 40px 24px;
+  }
+
+  .contact-section__heading {
+    font-size: 26px;
+    margin-bottom: 28px;
+  }
+
+  .contact-form {
+    gap: 14px;
+  }
+
+  .form-row {
+    gap: 16px;
+  }
+
+  .form-group label,
+  .form-group legend {
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+
+  .submit-btn {
+    padding: 6px 40px;
+    font-size: 13px;
+  }
+}

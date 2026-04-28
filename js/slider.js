@@ -3,12 +3,17 @@ export function initSlider() {
   const BREAKPOINTS    = { mobile: 767, tablet: 1024 };
   const GALLERY_VISIBLE = { mobile: 1, tablet: 3, desktop: 4 };
 
-  const getEl  = (id) => document.getElementById(id);
+  const getEl   = (id) => document.getElementById(id);
   const onClick = (el, fn) => el && el.addEventListener('click', fn);
 
-  // ============================================================
+  const isTablet = () => {
+    const w = window.innerWidth;
+    return w > BREAKPOINTS.mobile && w <= BREAKPOINTS.tablet;
+  };
+
+  const isMobileOrTablet = () => window.innerWidth <= BREAKPOINTS.tablet;
+
   // HERO SLIDER
-  // ============================================================
   const heroSlides = [
     {
       title: 'GET READY FOR<br/>NEW ADIDAS BANDS',
@@ -32,7 +37,8 @@ export function initSlider() {
     }
   ];
 
-  let heroIndex = 0;
+  let heroIndex   = 0;
+  let heroAutoPlay = null;
 
   const heroDots  = document.querySelectorAll('.hero__dots .dot');
   const heroTitle = getEl('heroTitle');
@@ -44,7 +50,6 @@ export function initSlider() {
     heroIndex = (index + heroSlides.length) % heroSlides.length;
     const slide = heroSlides[heroIndex];
 
-    // Fade out
     heroText.classList.add('changing');
     if (heroImg) heroImg.style.opacity = '0';
 
@@ -53,7 +58,6 @@ export function initSlider() {
       if (heroDesc)  heroDesc.textContent = slide.desc;
       if (heroImg)   heroImg.src = slide.img;
 
-      // Fade in
       heroText.classList.remove('changing');
       if (heroImg) heroImg.style.opacity = '1';
     }, 350);
@@ -64,33 +68,56 @@ export function initSlider() {
     });
   }
 
-  // Only change slide on manual interaction (arrows + dots)
-  onClick(getEl('heroPrev'), () => setHeroSlide(heroIndex - 1));
-  onClick(getEl('heroNext'), () => setHeroSlide(heroIndex + 1));
+  function startHeroAutoPlay() {
+    stopHeroAutoPlay();
+    if (isMobileOrTablet()) {
+      heroAutoPlay = setInterval(() => {
+        setHeroSlide(heroIndex + 1);
+      }, 3000);
+    }
+  }
+
+  function stopHeroAutoPlay() {
+    if (heroAutoPlay) {
+      clearInterval(heroAutoPlay);
+      heroAutoPlay = null;
+    }
+  }
+
+  onClick(getEl('heroPrev'), () => {
+    setHeroSlide(heroIndex - 1);
+    if (isMobileOrTablet()) startHeroAutoPlay();
+  });
+  onClick(getEl('heroNext'), () => {
+    setHeroSlide(heroIndex + 1);
+    if (isMobileOrTablet()) startHeroAutoPlay();
+  });
 
   heroDots.forEach((dot, i) => {
-    dot.addEventListener('click', () => setHeroSlide(i));
-    // Keyboard support
+    dot.addEventListener('click', () => {
+      setHeroSlide(i);
+      if (isMobileOrTablet()) startHeroAutoPlay();
+    });
     dot.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         setHeroSlide(i);
+        if (isMobileOrTablet()) startHeroAutoPlay();
       }
     });
   });
 
-  // ============================================================
   // GALLERY SLIDER
-  // ============================================================
   const track   = getEl('galleryTrack');
   const prevBtn = getEl('galleryPrev');
   const nextBtn = getEl('galleryNext');
-  const dots    = document.querySelectorAll('.gallery__dots .dot');
+  const dots    = document.querySelectorAll('.gallery__dots .dot-gallery');
 
   if (!track) return;
 
   const items = track.querySelectorAll('.gallery__item');
-  let current = 0;
+  let current       = 0;
+  let galleryAutoPlay = null;
 
   const getVisibleCount = () => {
     const w = window.innerWidth;
@@ -101,7 +128,10 @@ export function initSlider() {
 
   const getSlideWidth = () => {
     const wrapper = track.closest('.gallery__track-wrapper');
-    return wrapper ? wrapper.offsetWidth / getVisibleCount() : 0;
+    if (!wrapper) return 0;
+    const visible  = getVisibleCount();
+    const totalGap = 16 * (visible - 1);
+    return (wrapper.offsetWidth - totalGap) / visible;
   };
 
   const getMaxIndex = () => Math.max(0, items.length - getVisibleCount());
@@ -109,12 +139,16 @@ export function initSlider() {
 
   const setItemWidths = () => {
     const width = getSlideWidth();
-    items.forEach((item) => { item.style.minWidth = `${width}px`; });
+    items.forEach((item) => {
+      item.style.width    = `${width}px`;
+      item.style.minWidth = `${width}px`;
+      item.style.maxWidth = `${width}px`;
+    });
   };
 
   const update = () => {
     current = clamp(current, 0, getMaxIndex());
-    track.style.transform = `translateX(-${current * getSlideWidth()}px)`;
+    track.style.transform = `translateX(-${current * (getSlideWidth() + 16)}px)`;
     dots.forEach((dot, i) => {
       dot.classList.toggle('active', i === current);
       dot.setAttribute('aria-selected', String(i === current));
@@ -123,13 +157,53 @@ export function initSlider() {
     if (nextBtn) nextBtn.style.opacity = current >= getMaxIndex() ? '0.35' : '1';
   };
 
-  const init = () => { current = 0; setItemWidths(); update(); };
+  // Gallery auto-play: mobile + tablet 
+  function startGalleryAutoPlay() {
+    stopGalleryAutoPlay();
+    if (isMobileOrTablet()) {
+      galleryAutoPlay = setInterval(() => {
+        current = current >= getMaxIndex() ? 0 : current + 1;
+        update();
+      }, 3000);
+    }
+  }
 
-  onClick(prevBtn, () => { if (current > 0) { current--; update(); } });
-  onClick(nextBtn, () => { if (current < getMaxIndex()) { current++; update(); } });
+  function stopGalleryAutoPlay() {
+    if (galleryAutoPlay) {
+      clearInterval(galleryAutoPlay);
+      galleryAutoPlay = null;
+    }
+  }
+
+  const init = () => {
+    current = 0;
+    setItemWidths();
+    update();
+    startHeroAutoPlay();
+    startGalleryAutoPlay();
+  };
+
+  onClick(prevBtn, () => {
+    if (current > 0) {
+      current--;
+      update();
+      if (isMobileOrTablet()) startGalleryAutoPlay();
+    }
+  });
+  onClick(nextBtn, () => {
+    if (current < getMaxIndex()) {
+      current++;
+      update();
+      if (isMobileOrTablet()) startGalleryAutoPlay();
+    }
+  });
 
   dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => { current = clamp(i, 0, getMaxIndex()); update(); });
+    dot.addEventListener('click', () => {
+      current = clamp(i, 0, getMaxIndex());
+      update();
+      if (isMobileOrTablet()) startGalleryAutoPlay();
+    });
   });
 
   window.addEventListener('resize', init);

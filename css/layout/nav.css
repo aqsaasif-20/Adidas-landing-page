@@ -1,7 +1,5 @@
-/* ── NOTIFICATION BAR ── */
 .notification-bar {
-  width: 100%;
-  max-width: 1440px;
+  width: full;
   height: 50px;
   background-color: var(--white);
   display: flex;
@@ -48,7 +46,7 @@
   filter: brightness(0) invert(1);
 }
 
-/* ── STICKY HEADER ── */
+/* STICKY HEADER */
 .sticky-header {
   position: sticky;
   top: 0;
@@ -56,7 +54,7 @@
   width: 100%;
 }
 
-/* ── NAVBAR 1 — Logo + Actions ── */
+/* NAVBAR 1 — Logo + Actions */
 .nav-top {
   display: flex;
   align-items: center;
@@ -94,7 +92,7 @@
 
 .mobile-membership-bar { display: none; }
 
-/* ── NAVBAR 2 — Links + Search ── */
+/* NAVBAR 2 — Links + Search */
 .nav-main {
   display: flex;
   align-items: center;
@@ -168,7 +166,7 @@
   filter: brightness(0) invert(1);
 }
 
-/* ── NAVBAR 3 — Home + partnership ── */
+/* NAVBAR 3 — Home + partnership */
 .nav-sub {
   display: flex;
   align-items: stretch;

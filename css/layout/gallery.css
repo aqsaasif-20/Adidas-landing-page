@@ -1,99 +1,109 @@
-/* MAIN WRAPPER */
+
 .main-wrapper {
   display: flex;
   align-items: flex-start;
   padding: 0 var(--page-padding);
+  gap: 24px;
 }
 
 .main-wrapper__left {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;         
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
 
 .main-wrapper__right {
-  width: 260px;
-  flex-shrink: 0;
-  padding: var(--gap-xl) 40px 30px 0;
+  flex: 0 0 255px;
+  width: 255px;
+  padding: var(--gap-xl) 0 30px 0;
 }
 
-/* GALLERY SLIDER */
 .gallery-slider {
-  position: relative;
-  padding: var(--gap-xl) 40px 30px var(--page-padding);
-  overflow: hidden;
+  padding: var(--gap-xl) 0 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gallery__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 
 .gallery__track-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
   overflow: hidden;
-  border-radius: 2px;
-
+  container-type: inline-size;
 }
 
 .gallery__track {
   display: flex;
+  gap: 16px; 
+  width: 100%; 
   transition: transform 0.4s ease;
+  will-change: transform;
 }
 
 .gallery__item {
-  min-width: 25%;
-  padding: var(--gap-sm);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 8px solid transparent;
+  background-image: url('../../assets/images/pattern-bg.png');
+  background-size: cover;
+  background-clip: border-box;
 }
 
 .gallery__item img {
-  width: 160px;
-  height: 160px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 2px;
   display: block;
-  border: 8px;
 }
 
 .gallery__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-60%);
-  z-index: 2;
-  width: 40px;
-  height: 40px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background-color var(--transition-fast);
 }
-
-.gallery__arrow:hover  { background-color: rgba(255, 255, 255, 0.3); }
-.gallery__arrow--left  { left: 90px; }
-.gallery__arrow--right { right: 12px; }
-.gallery__arrow img    { width: 18px; filter: brightness(0) invert(1); }
+.gallery__arrow:hover { background-color: rgba(255, 255, 255, 0.2); }
+.gallery__arrow img   { width: 18px; filter: brightness(0) invert(1); }
 
 .gallery__dots {
   display: flex;
   justify-content: center;
   gap: var(--gap-sm);
-  margin-top: 20px;
+  margin-top: 16px;
+  width: 100%;
 }
 
 .gallery__divider {
+  width: 100%;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.3);
-  margin-top: 28px;
+  background-color: rgba(255, 255, 255, 0.25);
+  margin-top: 24px;
 }
 
-/* NEWS CARDS ROW */
+/* NEWS CARDS */
 .cards-row {
   display: flex;
-  gap: 20px;
-  padding: var(--gap-lg) 40px var(--gap-lg) var(--page-padding);
+  gap: 16px;
+  padding: var(--gap-lg) 0;
 }
 
 /* CONTENT BOX */
 .content-box {
   border-radius: 2px;
   overflow: hidden;
-  margin: 0 40px var(--gap-xl) var(--page-padding);
+  margin-bottom: var(--gap-xl);
 }
 
 .content-box__row {
@@ -101,18 +111,9 @@
   min-height: 140px;
 }
 
-.content-box__image {
-  flex: 2;
-  overflow: hidden;
-}
-
-.content-box__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.content-box__image-top { clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
+.content-box__image { flex: 2; overflow: hidden; }
+.content-box__image img { width: 100%; height: 100%; object-fit: cover; }
+.content-box__image-top    { clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 0 100%); }
 .content-box__image-bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 60px 100%); }
 
 .content-box__text {
@@ -124,14 +125,19 @@
   gap: var(--gap-sm);
 }
 
-.content-box__text h3 {
-  font-size: 16px;
-  font-weight: 800;
-  text-transform: uppercase;
+.content-box__text h3  { 
+  font-size: 20px;
+  line-height: 24px;
+  font-family: "Oswald";
+  font-weight: 400;
+  text-transform: uppercase; 
   color: var(--white);
 }
 
-.content-box__text p {
+.content-box__text p { 
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.75);
+  line-height: 18px;
+  font-family: "Roboto";
+  font-weight: 400;
+  color: rgb(255, 255, 255, 0.8); 
 }

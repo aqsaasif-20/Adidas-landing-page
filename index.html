@@ -6,6 +6,7 @@
   <title>Adidas - Get Ready For New Bands</title>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
@@ -50,8 +51,8 @@
 
     <!-- MOBILE MEMBERSHIP BAR -->
     <div class="mobile-membership-bar" aria-hidden="true">
-      <button class="btn btn--membership" type="button">MEMBERSHIP</button>
-      <button class="btn btn--account" type="button">ACCOUNT</button>
+      <button class="btn btn--membership pattern-bg--light" type="button">MEMBERSHIP</button>
+      <button class="btn btn--account pattern-bg--mid" type="button">ACCOUNT</button>
     </div>
 
     <!-- NAVBAR 2 — Nav Links + Search -->
@@ -113,14 +114,14 @@
     </div>
 
     <div class="mobile-menu__actions pattern-bg">
-      <button class="btn btn--membership" type="button">MEMBERSHIP</button>
-      <button class="btn btn--account" type="button">ACCOUNT</button>
+      <button class="btn btn--membership pattern-bg--light" type="button">MEMBERSHIP</button>
+      <button class="btn btn--account pattern-bg--mid" type="button">ACCOUNT</button>
     </div>
 
-    <div class="mobile-menu__search pattern-bg">
-      <div class="mobile-menu__search-wrapper">
+    <div class="mobile-menu__search pattern-bg--mid">
+      <div class="mobile-menu__search-wrapper pattern-bg">
         <label for="mobileSearchInput" class="sr-only">Search</label>
-        <input type="search" id="mobileSearchInput" placeholder="SEARCH" aria-label="Search" autocomplete="off" />
+        <input class="pattern-bg" type="search" id="mobileSearchInput" placeholder="SEARCH" aria-label="Search" autocomplete="off" />
         <img src="assets/icons/search-icon.png" alt="" aria-hidden="true" />
       </div>
     </div>
@@ -202,24 +203,26 @@
 
       <!-- GALLERY SLIDER -->
       <section class="gallery-slider" aria-label="Photo gallery" id="gallerySection">
+        <div class="gallery__inner">
         <button class="gallery__arrow gallery__arrow--left" id="galleryPrev" type="button" aria-label="Previous gallery slide">
-          <img src="assets/icons/hero-slider-leftt-arrow.png" alt="" aria-hidden="true" />
+          <img src="assets/icons/hero-slider-leftt-arrow.png" alt="left arrow" aria-hidden="true" />
         </button>
 
         <div class="gallery__track-wrapper">
           <ul class="gallery__track" id="galleryTrack">
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 1"/></li>
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 2" /></li>
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 3" /></li>
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 4" /></li>
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 5" /></li>
-            <li class="gallery__item pattern-bg--mid"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 6" /></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 1"/></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 2" /></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 3" /></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 4" /></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 5" /></li>
+            <li class="gallery__item"><img src="assets/images/thubnail-slider-img.png" alt="Gallery image 6" /></li>
           </ul>
         </div>
 
         <button class="gallery__arrow gallery__arrow--right" id="galleryNext" type="button" aria-label="Next gallery slide">
-          <img src="assets/icons/hero-slider-right-arrow.png" alt="" aria-hidden="true" />
+          <img src="assets/icons/hero-slider-right-arrow.png" alt="right arrow" aria-hidden="true" />
         </button>
+        </div>
 
         <div class="gallery__dots" role="tablist" aria-label="Gallery navigation">
           <button class="dot-gallery active" role="tab" aria-selected="true" tabindex="0"></button>
@@ -360,7 +363,7 @@
 
       <div class="form-row">
         <div class="form-group">
-          <label for="contact-country">COUNTRY</label>
+          <label for="contact-country">COUNTRY <span class="form-required" aria-hidden="true">*</span></label>
           <div class="select-wrapper">
             <select id="contact-country" name="country" autocomplete="country">
               <option value="">Select country</option>
@@ -370,9 +373,10 @@
               <option value="ca">Canada</option>
             </select>
           </div>
+          <span class="form-error" id="country-error" role="alert" aria-live="polite" hidden>Country selection is required</span>
         </div>
         <div class="form-group">
-          <label for="contact-state">STATE</label>
+          <label for="contact-state">STATE <span class="form-required" aria-hidden="true">*</span></label>
           <div class="select-wrapper">
             <select id="contact-state" name="state" autocomplete="address-level1">
               <option value="">Select state</option>
@@ -382,6 +386,7 @@
               <option value="fl">Florida</option>
             </select>
           </div>
+          <span class="form-error" id="state-error" role="alert" aria-live="polite" hidden>State selection is required</span>
         </div>
       </div>
 
@@ -392,17 +397,17 @@
             <label class="gender-option">
               <input type="radio" name="gender" value="male" />
               <span class="gender-dot" aria-hidden="true"></span>
-              MALE
+              Male
             </label>
             <label class="gender-option">
-              <input type="radio" name="gender" value="female" />
+              <input type="radio" name="gender" value="female" checked/>
               <span class="gender-dot" aria-hidden="true"></span>
-              FEMALE
+              Female
             </label>
             <label class="gender-option">
               <input type="radio" name="gender" value="other" />
               <span class="gender-dot" aria-hidden="true"></span>
-              OTHER
+              Other
             </label>
           </div>
         </fieldset>

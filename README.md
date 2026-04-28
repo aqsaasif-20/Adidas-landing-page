@@ -3,7 +3,7 @@ A responsive landing page built with pure HTML5, CSS3, and JavaScript.
 
 ## Responsive Breakpoints
 **Desktop**: > 1024px
-**Tablet**: 768px – 1024px (3 cards → 2 cards layout)
+**Tablet**: 768px – 1024px
 **Mobile**: ≤ 767px (burger menu)
 
 ## Features
